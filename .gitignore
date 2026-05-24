@@ -1,0 +1,32 @@
+# ============================================================
+# Aspiration Academy — Parent School System .gitignore
+# ============================================================
+
+# ----- Sensitive config (NEVER commit passwords) -----
+**/config.properties
+
+# ----- Compiled Java output -----
+**/build/
+**/dist/
+**/*.class
+
+# ----- Library JARs (too large for GitHub — install via Maven/manually) -----
+**/lib/
+
+# ----- ActiveMQ (large binary — install separately) -----
+activemq/
+
+# ----- NetBeans IDE private settings -----
+**/nbproject/private/
+nb-configuration.xml
+nbbuild/
+nbdist/
+
+# ----- OS junk -----
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# ----- Temp / scratch files -----
+*.tmp
+*.log

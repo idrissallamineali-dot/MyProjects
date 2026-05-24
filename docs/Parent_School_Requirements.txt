@@ -1,0 +1,111 @@
+
+--- Page 1 ---
+ADVENTIST UNIVERSITY OF CENTRAL AFRICA
+Faculty of Information Technology
+INSY 7312 — Java Programming
+Project Requirements Document
+Parent-School Communication & Monitoring System
+Student: Idriss Allamine Ali
+Student ID: 27836
+Group: Group B — Thursday
+Instructor: Jeremie U. Tuyisenge
+Date: May 2026
+1. Abstract
+The Parent-School Communication & Monitoring System is a distributed
+Java application designed to bridge the gap between schools and
+parents. In many schools across Africa, communication between
+teachers and parents depends on manual paper-based processes that
+are slow and unreliable, often leaving parents unaware of their
+child's situation until it is too late. This system solves that
+problem by automating attendance notifications, digitizing student
+records, and giving parents secure access to their child's
+transcripts — all through a centralized desktop application built
+with Java RMI, Hibernate, and Java Swing.
+2. Scope
+What the System Covers
+• Registration and management of students, teachers, and parents
+• Role-based access for Admins, Teachers, and Parents
+• Attendance recording with custom or predefined descriptions
+• Automated email notifications to parents when a student is
+absent
+• OTP-based login verification for all users
+• Student transcript generation and export to PDF
+--- Page 2 ---
+• Parent access to attendance history and academic records
+• Report generation and export to PDF
+What the System Does NOT Cover
+• Financial or school fee management
+• Online classes or e-learning features
+• Mobile application — desktop only for now
+• Inter-school or district-level management
+3. Functional Requirements
+1. The system shall allow admins to register new students,
+teachers, and parents.
+2. The system shall allow admins to assign students to courses
+and assign teachers to courses.
+3. The system shall allow admins and teachers to record student
+attendance with a custom or predefined description.
+4. The system shall automatically send an email notification to
+parents when their child is marked absent.
+5. The system shall allow parents to log in securely using OTP
+verification sent to their email.
+6. The system shall allow parents to view their child's full
+attendance history.
+7. The system shall allow parents to view and print their child's
+academic transcript.
+8. The system shall send a welcome email to newly registered
+users containing their login credentials.
+9. The system shall allow admins to generate and export
+attendance and transcript reports to PDF.
+10. The system shall support role-based access — Admins,
+Teachers, and Parents each have different permissions.
+11. The system shall use ActiveMQ as a message broker to
+handle all email notification events.
+12. The system shall allow teachers to search for a student
+and view their attendance record.
+4. Non-Functional Requirements
+--- Page 3 ---
+13. The system shall allow a teacher to record attendance for
+an entire class in less than 5 minutes.
+14. All user passwords shall be encrypted before being stored
+in the database.
+15. The system shall be intuitive and easy to use for non-
+technical school staff.
+16. Different user roles shall have strictly separate access
+levels and permissions.
+17. The system shall respond to any user action within 3
+seconds under normal conditions.
+18. The system shall remain stable and available throughout
+the entire school day without crashes.
+19. All sensitive data, including student records, shall be
+accessible only to authorized users.
+5. Entities & Relationships
+Entities
+• User — stores all system users with roles: ADMIN, TEACHER,
+PARENT
+• Student — stores student personal information and enrollment
+details
+• Parent — stores parent contact information, linked to one or
+more students
+• ParentContact — emergency contact record, one-to-one with
+Student
+• Attendance — records each attendance event with date, status,
+and description
+• Transcript — stores academic records per student per term
+Relationships
+• Student ONE-TO-ONE ParentContact
+• Parent ONE-TO-MANY Students
+• Student ONE-TO-MANY Transcripts
+• Teacher ONE-TO-MANY Attendance records
+• Student MANY-TO-MANY Teachers through courses
+6. Technologies
+--- Page 4 ---
+• Java RMI — client-server communication
+• Java Swing — graphical user interface
+• Hibernate — database persistence (ORM)
+• PostgreSQL — relational database
+• ActiveMQ — message broker for notifications
+• MVC Pattern — architectural design
+• DAO Pattern — data access layer
+• iText / JasperReports — PDF report generation
+• JavaMail — email delivery and OTP verification

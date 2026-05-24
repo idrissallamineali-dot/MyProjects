@@ -1,0 +1,20 @@
+# ============================================================
+# Parent-School System — Server Configuration TEMPLATE
+# ============================================================
+# Copy this file to config.properties and fill in your values.
+# Do NOT commit config.properties to version control.
+
+# --- Database ---
+db.url=jdbc:postgresql://localhost:5432/Parent_School_System_db
+db.username=postgres
+db.password=YOUR_DB_PASSWORD_HERE
+
+# --- RMI Registry ---
+rmi.port=5005
+
+# --- ActiveMQ Broker ---
+activemq.url=tcp://localhost:61616
+
+# --- Email (Gmail App Password) ---
+email.sender=YOUR_GMAIL_ADDRESS_HERE
+email.app.password=YOUR_GMAIL_APP_PASSWORD_HERE
