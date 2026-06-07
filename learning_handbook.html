@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Self-Paced Developer Handbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #0b0c10; color: #d1d4dc; line-height: 1.6; font-size: 15px; display: flex; min-height: 100vh; }
+        
+        /* SIDEBAR NAV */
+        .sidebar { width: 260px; background-color: #07080b; border-right: 1px solid #1f222e; padding: 30px 20px; display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto; }
+        .logo-tag { font-size: 10px; font-weight: 700; color: #8e929f; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+        .logo-title { font-size: 18px; font-weight: 700; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 30px; border-bottom: 1px solid #1f222e; padding-bottom: 16px; }
+        
+        .nav-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .nav-item { font-size: 13px; font-weight: 500; color: #8e929f; text-decoration: none; padding: 10px 14px; border-radius: 6px; transition: 0.2s; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+        .nav-item:hover, .nav-item.active { background-color: #121319; color: #ffffff; }
+        
+        /* MAIN CONTENT AREA */
+        .main-content { margin-left: 260px; flex: 1; padding: 60px 50px; max-width: 900px; }
+        
+        .header { margin-bottom: 40px; border-bottom: 1px solid #1f222e; padding-bottom: 24px; }
+        .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: #8e929f; margin-bottom: 6px; }
+        h1 { font-size: 32px; font-weight: 700; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 8px; }
+        .subtitle { font-size: 15px; color: #8e929f; }
+        
+        section { margin-bottom: 50px; padding-top: 20px; }
+        .section-title { font-size: 22px; font-weight: 700; color: #ffffff; margin-bottom: 20px; border-bottom: 1px dashed #1f222e; padding-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+
+        /* SOS CONTAINER */
+        .sos-container { display: flex; flex-direction: column; gap: 14px; background: #2d1a1e; border: 1px solid #5c1e24; border-radius: 8px; padding: 24px; margin-bottom: 30px; }
+        .sos-title { font-size: 14px; font-weight: 700; color: #ff8b94; text-transform: uppercase; letter-spacing: 1px; }
+        .sos-step { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 6px; padding: 14px 18px; font-size: 14px; color: #e1e3eb; }
+        .sos-step strong { color: #ffffff; }
+        
+        /* SYLLABUS CHECKLIST */
+        .syllabus-block { background-color: #121319; border: 1px solid #1f222e; border-radius: 8px; padding: 24px; margin-bottom: 24px; }
+        .syllabus-title { font-size: 16px; font-weight: 600; color: #ffffff; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+        .syllabus-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .syllabus-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; background: #07080b; border: 1px solid #1f222e; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .syllabus-item:hover { border-color: #3e4255; }
+        .syllabus-item input { margin-top: 4px; cursor: pointer; width: 16px; height: 16px; accent-color: #52c480; }
+        .syllabus-text { font-size: 13px; color: #d1d4dc; }
+        .syllabus-item.completed .syllabus-text { text-decoration: line-through; color: #8e929f; }
+        .syllabus-item.completed { border-color: #1c2820; background: #0c120e; }
+
+        /* TABLES */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background: #121319; border: 1px solid #1f222e; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 16px; text-align: left; font-size: 13px; }
+        th { background-color: #07080b; color: #ffffff; font-weight: 600; border-bottom: 1px solid #1f222e; }
+        tr:not(:last-child) td { border-bottom: 1px solid #1f222e; }
+        td code { font-family: 'JetBrains Mono', monospace; background: #07080b; padding: 2px 6px; border-radius: 4px; color: #ffffff; }
+
+        /* CODE BLOCKS WITH COPY BUTTONS */
+        .code-container { position: relative; margin: 16px 0; }
+        pre { background: #07080b; border: 1px solid #1f222e; border-radius: 6px; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ffffff; overflow-x: auto; }
+        .code-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #8e929f; margin-bottom: 6px; text-transform: uppercase; }
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: #1f222e; border: 1px solid #2d313f; color: #8e929f; font-size: 10px; font-family: 'Inter', sans-serif; font-weight: 600; padding: 4px 10px; border-radius: 4px; cursor: pointer; transition: 0.2s; }
+        .copy-btn:hover { background: #262936; color: #ffffff; }
+        
+        .alert-box { background: #1c2820; border: 1px solid #2d4a36; border-radius: 8px; padding: 16px 20px; color: #a3e635; font-size: 13px; margin: 20px 0; }
+        .alert-box strong { color: #ffffff; }
+
+        /* SCHEDULE BOX */
+        .schedule-grid { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+        .schedule-col { flex: 1; min-width: 280px; background: #121319; border: 1px solid #1f222e; border-radius: 8px; padding: 24px; }
+        .schedule-title { font-size: 15px; font-weight: 700; color: #ffffff; margin-bottom: 16px; border-bottom: 1px solid #1f222e; padding-bottom: 8px; display: flex; justify-content: space-between; }
+        .schedule-item { display: flex; gap: 12px; margin-bottom: 14px; font-size: 13px; }
+        .schedule-time { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #ffffff; width: 110px; flex-shrink: 0; }
+        .schedule-desc { color: #afb2bb; }
+        .schedule-desc strong { color: #ffffff; }
+        .schedule-break { color: #8e929f; font-style: italic; background: #07080b; padding: 6px 12px; border-radius: 4px; border: 1px dashed #1f222e; text-align: center; font-size: 11px; margin-bottom: 14px; }
+
+        /* ANKI CARDS DEMO */
+        .card-demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
+        .card-demo { background: #121319; border: 1px solid #1f222e; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .card-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #8e929f; text-transform: uppercase; }
+        .card-front { font-size: 13px; font-weight: 600; color: #ffffff; background: #07080b; padding: 12px; border-radius: 4px; border: 1px solid #1f222e; }
+        .card-back { font-size: 12px; color: #afb2bb; background: #0c120e; padding: 12px; border-radius: 4px; border: 1px solid #1c2820; }
+        .cloze { color: #a3e635; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <div class="sidebar">
+        <p class="logo-tag">Training Manual</p>
+        <h2 class="logo-title">Core Developer</h2>
+        
+        <ul class="nav-list">
+            <li><a class="nav-item active" onclick="scrollToSec('sos')">🚨 SOS Stuck Protocol</a></li>
+            <li><a class="nav-item" onclick="scrollToSec('schedule')">📅 12-Hour Schedule</a></li>
+            <li><a class="nav-item" onclick="scrollToSec('plan')">🎯 15-Day Master Plan</a></li>
+            <li><a class="nav-item" onclick="scrollToSec('css')">🎨 CSS Cheat Sheet</a></li>
+            <li><a class="nav-item" onclick="scrollToSec('tailwind')">⚡ Tailwind CSS Guide</a></li>
+            <li><a class="nav-item" onclick="scrollToSec('js')">⚙️ JS & ES6 Cheat Sheet</a></li>
+            <li><a class="nav-item" onclick="scrollToSec('katas')">🚀 ES6 Kata Solvers</a></li>
+            <li><a class="nav-item" onclick="scrollToSec('typing')">⌨️ Touch Typing Warmups</a></li>
+            <li><a class="nav-item" onclick="scrollToSec('anki')">🧠 Anki Flashcards Deck</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN READING CONTAINER -->
+    <div class="main-content">
+        <div class="header">
+            <p class="tag">Self-Paced Training Suite</p>
+            <h1>💎 The Developer's External Brain</h1>
+            <p class="subtitle">A premium interactive guide mapping out your curriculum for CSS, Tailwind, JS Fundamentals, ES6, Katas, Typing, and Anki.</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SOS PROTOCOL -->
+        <!-- ============================================ -->
+        <section id="sec-sos">
+            <h2 class="section-title">🚨 The "Emergency S.O.S." Stuck Protocol</h2>
+            <p style="margin-bottom: 20px; font-size: 14px; color: #afb2bb;">Follow this protocol the exact millisecond a layout breaks, a test fails, or an algorithm throws an error. Do not stay stuck.</p>
+            
+            <div class="sos-container">
+                <div class="sos-title">Active Recall Stuck Protocol</div>
+                <div class="sos-step">
+                    <strong>1. The 5-Minute Sandbox Limit</strong>: Write down whatever you think might solve it in your editor. Try to output intermediate variables using <code>console.log()</code>. Do not sit looking at a blank screen.
+                </div>
+                <div class="sos-step">
+                    <strong>2. Look at the Cheat Sheet</strong>: Switch tabs immediately to this handbook. Locate the syntax rule you are trying to write and copy its structure.
+                </div>
+                <div class="sos-step">
+                    <strong>3. Rebuild from 1-Line Minimal</strong>: If it still fails, delete your complex code lines. Rebuild your logic step-by-step starting with simple mock returns (like a solid red background or a simple string) until you find where it breaks.
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <strong>💡 The 10-Minute Limit</strong>: If you struggle with a single syntax item for more than 10 minutes without making progress, <strong>do not keep guessing</strong>. Refer to cheat sheets, view your notes, or ask a gym classmate/mentor. Staring breeds frustration; looking up answers builds memory!
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 12-HOUR SCHEDULE -->
+        <!-- ============================================ -->
+        <section id="sec-schedule">
+            <h2 class="section-title">📅 Your Actual Gym + Healthy Home Schedule</h2>
+            <p style="font-size: 14px; color: #afb2bb; margin-bottom: 20px;">Use this interleaved timetable perfectly matched with your actual Gym calendar, built with strategic brain breaks to prevent burnout.</p>
+            
+            <div class="schedule-grid">
+                <div class="schedule-col">
+                    <div class="schedule-title">🏋️ Gym Block (09:00 - 16:00)</div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">09:00 - 09:15</div>
+                        <div class="schedule-desc">⌨️ <strong>Touch Typing Warmup</strong>. Monkeytype / Keybr. Aim for accuracy >96%.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">09:15 - 11:00</div>
+                        <div class="schedule-desc">🎨 <strong>CSS & Tailwind Sizing</strong>. Code layouts, selectors, and cards.</div>
+                    </div>
+                    
+                    <div class="schedule-break">☕ 15-MINUTE BRAIN BREAK (11:00 - 11:15) — STRETCH & HYDRATE</div>
+                    
+                    <div class="schedule-item">
+                        <div class="schedule-time">11:15 - 13:00</div>
+                        <div class="schedule-desc">⚡ <strong>JS & ES6 Logic Blocks</strong>. Arrow functions, map/filter, and loops.</div>
+                    </div>
+                    
+                    <div class="schedule-break">🍱 45-MINUTE MIDDAY LUNCH & REST BREAK (13:00 - 13:45)</div>
+                    
+                    <div class="schedule-item">
+                        <div class="schedule-time">13:45 - 14:00</div>
+                        <div class="schedule-desc">🗣️ <strong>Speaking Muscles</strong>. Communications, presentations, soft skills.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">14:00 - 16:00</div>
+                        <div class="schedule-desc">🧠 <strong>Mental Model Session</strong>. In-depth concept reviews & peer debugging.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">16:00</div>
+                        <div class="schedule-desc">🏁 <strong>End-of-Day Session</strong>.Wrap up daily tasks.</div>
+                    </div>
+                </div>
+                
+                <div class="schedule-col">
+                    <div class="schedule-title">🏠 Home Block (5 Hours + Breaks)</div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">18:00 - 18:45</div>
+                        <div class="schedule-desc">🧠 <strong>Anki Reviews</strong>. Clear review flashcard decks & add 3-5 new ones.</div>
+                    </div>
+                    
+                    <div class="schedule-break">☕ 15-MINUTE BREAK (18:45 - 19:00)</div>
+                    
+                    <div class="schedule-item">
+                        <div class="schedule-time">19:00 - 20:00</div>
+                        <div class="schedule-desc">🎨 <strong>CSS Sandbox Labs</strong>. Try tasks in your interactive play space.</div>
+                    </div>
+                    
+                    <div class="schedule-break">☕ 15-MINUTE BREAK (20:00 - 20:15)</div>
+                    
+                    <div class="schedule-item">
+                        <div class="schedule-time">20:15 - 21:15</div>
+                        <div class="schedule-desc">⚡ <strong>ES6 Kata Practice (Pt 1)</strong>. Code algorithmic challenges.</div>
+                    </div>
+                    
+                    <div class="schedule-break">☕ 15-MINUTE BREAK (21:15 - 21:30)</div>
+                    
+                    <div class="schedule-item">
+                        <div class="schedule-time">21:30 - 22:30</div>
+                        <div class="schedule-desc">⚡ <strong>ES6 Kata Practice (Pt 2)</strong>. Refactor loops & debug array codes.</div>
+                    </div>
+                    
+                    <div class="schedule-break">☕ 15-MINUTE WRAPUP (22:30 - 22:45)</div>
+                    
+                    <div class="schedule-item">
+                        <div class="schedule-time">22:30 - 22:45</div>
+                        <div class="schedule-desc">🛌 <strong>Goal Setting</strong>. Setup 3 simple goals for tomorrow and shut down!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 15-DAY MASTER PLAN -->
+        <!-- ============================================ -->
+        <section id="sec-plan">
+            <h2 class="section-title">🎯 The 15-Day Step-by-Step Mastery Plan</h2>
+            <p style="font-size: 14px; color: #afb2bb; margin-bottom: 20px;">Check off your daily tasks as you complete them. Your progress is saved automatically inside your browser!</p>
+            
+            <div class="syllabus-block">
+                <div class="syllabus-title">Phase 1: CSS & Sizing (Days 1 - 5)</div>
+                <ul class="syllabus-list">
+                    <li class="syllabus-item" onclick="toggleTask(1)">
+                        <input type="checkbox" id="task-1" onchange="taskStateChange(1)">
+                        <div class="syllabus-text"><strong>Day 1: Centering Boxes</strong>. Master horizontal margin auto centering (<code>margin: 0 auto</code>) and fixed widths.</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(2)">
+                        <input type="checkbox" id="task-2" onchange="taskStateChange(2)">
+                        <div class="syllabus-text"><strong>Day 2: Paddings & Breathing Room</strong>. Learn padding sizing, content constraints, and text-align properties.</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(3)">
+                        <input type="checkbox" id="task-3" onchange="taskStateChange(3)">
+                        <div class="syllabus-text"><strong>Day 3: Circular Avatars & Badges</strong>. Build perfect circles with <code>border-radius: 50%</code> and rounded tags.</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(4)">
+                        <input type="checkbox" id="task-4" onchange="taskStateChange(4)">
+                        <div class="syllabus-text"><strong>Day 4: Spacing Rows & Floats</strong>. Master horizontal values alignments using <code>float: right</code> inside rows.</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(5)">
+                        <input type="checkbox" id="task-5" onchange="taskStateChange(5)">
+                        <div class="syllabus-text"><strong>Day 5: Selectors Combinations</strong>. Chain descendant paths, direct children, and adjacent/general sibling selectors.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="syllabus-block">
+                <div class="syllabus-title">Phase 2: JS Fundamentals & Basic Logic (Days 6 - 10)</div>
+                <ul class="syllabus-list">
+                    <li class="syllabus-item" onclick="toggleTask(6)">
+                        <input type="checkbox" id="task-6" onchange="taskStateChange(6)">
+                        <div class="syllabus-text"><strong>Day 6: Variables & Types</strong>. Understand strings, numbers, booleans, and variable declarations (let/const).</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(7)">
+                        <input type="checkbox" id="task-7" onchange="taskStateChange(7)">
+                        <div class="syllabus-text"><strong>Day 7: String Manipulation</strong>. Practice string uppercase, lowercase, trim methods, and character counting.</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(8)">
+                        <input type="checkbox" id="task-8" onchange="taskStateChange(8)">
+                        <div class="syllabus-text"><strong>Day 8: Array Mechanics</strong>. Learn adding items using `.push()`, array indexing, and measuring lengths.</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(9)">
+                        <input type="checkbox" id="task-9" onchange="taskStateChange(9)">
+                        <div class="syllabus-text"><strong>Day 9: Core Functions Blueprints</strong>. Understand functions declarations, parameters, arguments, and return values.</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(10)">
+                        <input type="checkbox" id="task-10" onchange="taskStateChange(10)">
+                        <div class="syllabus-text"><strong>Day 10: Storing Key-Values in Objects</strong>. Master declaring objects and accessing properties using dot notation.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="syllabus-block">
+                <div class="syllabus-title">Phase 3: ES6 Power-ups & Algorithmic Katas (Days 11 - 15)</div>
+                <ul class="syllabus-list">
+                    <li class="syllabus-item" onclick="toggleTask(11)">
+                        <input type="checkbox" id="task-11" onchange="taskStateChange(11)">
+                        <div class="syllabus-text"><strong>Day 11: Arrow Functions</strong>. Rewrite traditional JS functions into concise modern ES6 arrows (`() => {}`).</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(12)">
+                        <input type="checkbox" id="task-12" onchange="taskStateChange(12)">
+                        <div class="syllabus-text"><strong>Day 12: Template Literals</strong>. Master string formatting using backticks and variable interpolation (`${}`).</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(13)">
+                        <input type="checkbox" id="task-13" onchange="taskStateChange(13)">
+                        <div class="syllabus-text"><strong>Day 13: The `.forEach()` Callback Loop</strong>. Execute logic blocks on every index of an array cleanly.</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(14)">
+                        <input type="checkbox" id="task-14" onchange="taskStateChange(14)">
+                        <div class="syllabus-text"><strong>Day 14: The Array `.map()` Transformer</strong>. Transform every single array item into a brand new dataset.</div>
+                    </li>
+                    <li class="syllabus-item" onclick="toggleTask(15)">
+                        <input type="checkbox" id="task-15" onchange="taskStateChange(15)">
+                        <div class="syllabus-text"><strong>Day 15: Array `.filter()` Conditions</strong>. Select subsets of arrays based on conditional truth evaluations.</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- CSS CHEAT SHEET -->
+        <!-- ============================================ -->
+        <section id="sec-css">
+            <h2 class="section-title">🎨 CSS Box Model & Selectors Reference</h2>
+            <p style="font-size: 14px; color: #afb2bb; margin-bottom: 10px;">A visual reference table and core styles for HTML elements selection.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Selector Type</th>
+                        <th>Syntax</th>
+                        <th>Targeting Rule</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Element</strong></td>
+                        <td>`p`</td>
+                        <td>Every paragraph element</td>
+                        <td>`p { color: white; }`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Class</strong></td>
+                        <td>`.card`</td>
+                        <td>Every tag with class="card"</td>
+                        <td>`.card { padding: 24px; }`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ID</strong></td>
+                        <td>`#logo`</td>
+                        <td>The unique element with id="logo"</td>
+                        <td>`#logo { width: 80px; }`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Descendant</strong></td>
+                        <td>`.card span`</td>
+                        <td>Any span nested inside a `.card`</td>
+                        <td>`.card span { font-weight: 600; }`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Direct Child</strong></td>
+                        <td>`.nav > a`</td>
+                        <td>Any a link directly under `.nav`</td>
+                        <td>`.nav > a { display: block; }`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>General Sibling</strong></td>
+                        <td>`.active ~ span`</td>
+                        <td>Any span sibling appearing after `.active`</td>
+                        <td>`.active ~ span { color: white; }`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Attribute</strong></td>
+                        <td>`[type="text"]`</td>
+                        <td>Elements matching attribute name and value</td>
+                        <td>`input[type="text"] { border-color: white; }`</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- TAILWIND CSS -->
+        <!-- ============================================ -->
+        <section id="sec-tailwind">
+            <h2 class="section-title">⚡ Tailwind CSS Transition Map</h2>
+            <p style="font-size: 14px; color: #afb2bb; margin-bottom: 20px;">Use this utility-mapping reference sheet to translate raw CSS properties into Tailwind classes instantly.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Raw CSS Property</th>
+                        <th>Tailwind Utility Class</th>
+                        <th>Action Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>`width: 320px;`</td>
+                        <td><code>w-80</code> or <code>w-[320px]</code></td>
+                        <td>Declares width constraints</td>
+                    </tr>
+                    <tr>
+                        <td>`height: 80px;`</td>
+                        <td><code>h-20</code> or <code>h-[80px]</code></td>
+                        <td>Declares height constraints</td>
+                    </tr>
+                    <tr>
+                        <td>`padding: 16px;`</td>
+                        <td><code>p-4</code></td>
+                        <td>Inner padding on all four edges</td>
+                    </tr>
+                    <tr>
+                        <td>`margin: 0 auto;`</td>
+                        <td><code>mx-auto</code></td>
+                        <td>Centers block element horizontally</td>
+                    </tr>
+                    <tr>
+                        <td>`border-radius: 50%;`</td>
+                        <td><code>rounded-full</code></td>
+                        <td>Transforms square element into a circle</td>
+                    </tr>
+                    <tr>
+                        <td>`border: 2px solid white;`</td>
+                        <td><code>border-2 border-white</code></td>
+                        <td>Solid border size and color styling</td>
+                    </tr>
+                    <tr>
+                        <td>`display: flex;`</td>
+                        <td><code>flex</code></td>
+                        <td>Initializes Flexbox container</td>
+                    </tr>
+                    <tr>
+                        <td>`justify-content: center;`</td>
+                        <td><code>justify-center</code></td>
+                        <td>Horizontally centers items inside flex</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert-box">
+                <strong>💡 Tailwind Strategy</strong>: Do not try to memorize Tailwind abbreviations. Think of the **raw CSS property** first, then search Tailwind docs to find the short abbreviation!
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- JS & ES6 -->
+        <!-- ============================================ -->
+        <section id="sec-js">
+            <h2 class="section-title">⚙️ JS & ES6 Modern Reference Sheets</h2>
+            
+            <div class="code-container">
+                <div class="code-title">Strings & Array Basics</div>
+                <button class="copy-btn" onclick="copyCode(this)">Copy Snippet</button>
+                <pre><code>// 1. Strings Methods
+const name = "  Idris Bello  ";
+name.trim();          // "Idris Bello" (removes outer whitespaces)
+name.toUpperCase();   // "  IDRIS BELLO  "
+name.toLowerCase();   // "  idris bello  "
+name.length;          // 15 (character count)
+
+// 2. Arrays manipulation
+const tools = ["HTML", "CSS"];
+tools.push("JS");      // Adds item -> ["HTML", "CSS", "JS"]
+tools.pop();           // Removes last item -> ["HTML", "CSS"]
+tools[0];              // "HTML" (indices start at 0)</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-title">Arrow Functions & Callbacks</div>
+                <button class="copy-btn" onclick="copyCode(this)">Copy Snippet</button>
+                <pre><code>// 1. Traditional JS Function
+function double(x) {
+    return x * 2;
+}
+
+// 2. Modern ES6 Arrow Function
+const double = (x) => {
+    return x * 2;
+};
+
+// 3. Ultra-short Arrow Syntax (implicit return)
+const double = x => x * 2;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-title">Advanced Array ES6 Helpers</div>
+                <button class="copy-btn" onclick="copyCode(this)">Copy Snippet</button>
+                <pre><code>const numbers = [1, 2, 3];
+const ages = [12, 18, 25];
+
+// A. map() -> transforms every single item inside the array
+const doubled = numbers.map(x => x * 2); // [2, 4, 6]
+
+// B. filter() -> keeps items matching a conditional test
+const adults = ages.filter(age => age >= 18); // [18, 25]
+
+// C. forEach() -> runs code for every item (no return value)
+numbers.forEach(num => console.log("Value: " + num));</code></pre>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- KATAS -->
+        <!-- ============================================ -->
+        <section id="sec-katas">
+            <h2 class="section-title">🚀 Algorithmic Katas Solver Blueprint</h2>
+            <p style="font-size: 14px; color: #afb2bb; margin-bottom: 20px;">Use this 4-step framework to approach coding challenges on platforms like Codewars.</p>
+            
+            <div class="code-container">
+                <div class="code-title">Kata Solver Case Study: double elements array</div>
+                <button class="copy-btn" onclick="copyCode(this)">Copy Snippet</button>
+                <pre><code>// 1. Read & Clarify
+// Input: [1, 5, 10]
+// Expected Output: [2, 10, 20]
+
+// 2. Write Pseudocode (Logic in Plain English):
+// - Create an arrow function that accepts an array called "arr".
+// - Use array helper .map() to double each individual item.
+// - Return the mapped result array.
+
+// 3. Draft the ES6 Code
+const doubleArray = (arr) => {
+    return arr.map(number => number * 2);
+};
+
+// 4. Test it with console.log
+console.log(doubleArray([1, 5, 10])); // Output: [2, 10, 20] ✅</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-title">Kata Solver Case Study: filter matching ages</div>
+                <button class="copy-btn" onclick="copyCode(this)">Copy Snippet</button>
+                <pre><code>// Input: [15, 20, 12, 25]
+// Expected Output: [20, 25]
+
+// Pseudocode:
+// - Write an arrow function getAdults that takes an array called "ages".
+// - Use .filter() array helper to keep only items greater than or equal to 18.
+// - Return the filtered results array.
+
+const getAdults = (ages) => {
+    return ages.filter(age => age >= 18);
+};
+
+// Test
+console.log(getAdults([15, 20, 12, 25])); // Output: [20, 25] ✅</code></pre>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- TYPING -->
+        <!-- ============================================ -->
+        <section id="sec-typing">
+            <h2 class="section-title">⌨️ Touch Typing Warmups Routine</h2>
+            <div class="alert-box" style="background: #11141a; border-color: #1f222e; color: #afb2bb;">
+                <strong>⌨️ The 15-Minute Protocol</strong>:<br>
+                1. Spend exactly <strong>15 minutes</strong> on Monkeytype or Keybr at the start of your Gym day (09:00 - 09:15).<br>
+                2. <strong>Focus strictly on accuracy (>96%)</strong> instead of speed. Speed is born from typing without mistakes!<br>
+                3. Go to Monkeytype settings, enable "Punctuation" mode, and practice typing code characters: <code>{ }</code>, <code>[ ]</code>, <code>=&gt;</code>, <code>`</code>, and <code>~</code>.
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- ANKI -->
+        <!-- ============================================ -->
+        <section id="sec-anki">
+            <h2 class="section-title">🧠 The Anki Spaced Repetition Protocol</h2>
+            <p style="font-size: 14px; color: #afb2bb; margin-bottom: 20px;">Use these flashcard templates inside your Anki deck to ensure you never forget coding syntax again!</p>
+            
+            <div class="card-demo-grid">
+                <div class="card-demo">
+                    <div class="card-label">Card 1: CSS Center (Q&A)</div>
+                    <div class="card-front">Front: What CSS property values are required to center a block-level element horizontally?</div>
+                    <div class="card-back">Back: A specific <code>width</code> must be declared, and <code>margin</code> set to <code>auto</code> (or margin-left/right auto).</div>
+                </div>
+
+                <div class="card-demo">
+                    <div class="card-label">Card 2: Arrow Syntax (Cloze)</div>
+                    <div class="card-front">Text: const double = <span class="cloze">{{c1::x => x * 2}}</span>; // Write arrow function that implicitly returns x * 2</div>
+                </div>
+
+                <div class="card-demo">
+                    <div class="card-label">Card 3: JS Array Map (Cloze)</div>
+                    <div class="card-front">Text: const doubled = numbers.<span class="cloze">{{c1::map}}</span>(<span class="cloze">{{c2::x => x * 2}}</span>); // Convert every array number to double</div>
+                </div>
+
+                <div class="card-demo">
+                    <div class="card-label">Card 4: Sibling selector (Cloze)</div>
+                    <div class="card-front">Text: The selector symbol used to target any general sibling after another is A <span class="cloze">{{c1::~}}</span> B.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PERSISTENT STATE SCRIPTS -->
+    <script>
+        function scrollToSec(id) {
+            // Remove active classes
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            // Add active class to clicked item
+            event.target.classList.add('active');
+            
+            const target = document.getElementById('sec-' + id);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function copyCode(btn) {
+            const pre = btn.nextElementSibling;
+            const code = pre.querySelector('code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied! ✓";
+                btn.style.color = "#52c480";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.color = "#8e929f";
+                }, 2000);
+            });
+        }
+
+        // Checklist State Persistence
+        function toggleTask(id) {
+            const checkbox = document.getElementById('task-' + id);
+            // Ignore click if clicking the checkbox directly (handled by change handler)
+            if (event.target !== checkbox) {
+                checkbox.checked = !checkbox.checked;
+                taskStateChange(id);
+            }
+        }
+
+        function taskStateChange(id) {
+            const checkbox = document.getElementById('task-' + id);
+            const parentLi = checkbox.parentElement;
+            
+            if (checkbox.checked) {
+                parentLi.classList.add('completed');
+                localStorage.setItem('day-task-' + id, 'completed');
+            } else {
+                parentLi.classList.remove('completed');
+                localStorage.removeItem('day-task-' + id);
+            }
+        }
+
+        // Load saved checklist state on load
+        window.addEventListener('load', () => {
+            for (let i = 1; i <= 15; i++) {
+                const savedState = localStorage.getItem('day-task-' + i);
+                const checkbox = document.getElementById('task-' + i);
+                if (savedState === 'completed' && checkbox) {
+                    checkbox.checked = true;
+                    checkbox.parentElement.classList.add('completed');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
